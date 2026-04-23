@@ -1,0 +1,91 @@
+7. Version Control-GIT: GIT Features, 3-Tree Architecture, GIT – Clone /Commit / Push.
+Final Order
+1.	Create GitHub account
+2.	Create repository on GitHub
+3.	Generate Personal Access Token
+4.	Install Git on Ubuntu
+5.	Configure Git (name + email)
+6.	Create or clone repository locally
+7.	Add files and commit
+8.	Connect local repo to GitHub remote
+9.	Push to GitHub using username + token
+Step 1: Create a GitHub Account
+1.	Go to https://github.com.
+2.	Sign up with your email, username, and password.
+3.	Verify your email address.
+Step 2: Create a Repository on GitHub
+1.	Log in to GitHub.
+2.	Click the + icon (top-right) → New repository.
+3.	Enter a repository name (e.g., exp7).
+4.	Choose Public (anyone can see) or Private (restricted).
+5.	Click Create repository.
+Step 3: Generate a Personal Access Token (PAT)
+GitHub no longer accepts passwords for Git operations. You need a token.
+1.	Go to Profile → Settings → Developer settings → Personal access tokens → Tokens (classic).
+2.	Click Generate new token (classic).
+3.	Select scopes: ✅ repo (important for push/pull).
+4.	Click Generate token.
+5.	Copy the token  and save in  textfile (e.g., ghp_xxxxx...). You’ll only see it once.
+Step 4: Install Git on Ubuntu
+    sudo apt update
+    sudo apt install git -y
+Check installation:
+            git –version
+Step 5: Configure Git (first time only)
+	git config --global user.name "anu-cvr"
+	git config --global user.email "g.annapurna@cvr.ac.in"
+	git config --global –list
+Step 6: Create or Clone a Repository
+Option A: Initialize a new repo
+	mkdir Exp-7
+	cd Exp-7
+	git init
+Option B: Clone existing repo(Note: Download the whole project to my computer.)
+	git clone https://github.com/anu-cvr/exp7.git
+	cd exp7
+Step 7: Add Files in GIT or GIT COMMIT (Save Changes)
+     Step 1: Check status
+		git status
+	Step 2: Add files to staging
+	Add one file:
+	       git add filename
+           Add all files:
+       	       git add .
+	Step 3: Commit
+	    git commit -m "Added new feature"
+
+Step 8: Connect Local Repo to GitHub
+	git remote add origin https://github.com/anu-cvr/exp7.git
+	git remote -v
+
+Step 9: Push to GitHub or GIT PUSH (Upload to Remote)
+ 
+git branch -M main
+git push -u origin main
+
+When prompted:
+•	Username → your GitHub username (e.g., Dr-Yasmeen)`
+•	Password → paste the Personal Access Token (not your GitHub password).
+•	git pull origin main --allow-unrelated-histories --no-rebase                                                                                                                                                                                                                                                                                                              
+You won’t see characters while typing the token — just press Enter.
+
+
+If you want to remove Git tracking from a project
+Git tracks files inside a hidden folder called .git. To disconnect a folder from Git:
+            rm -rf .git
+this deletes the .git directory.
+•	Your files remain, but the folder is no longer a Git repository.
+•	After this, commands like git status won’t work inside that folder.
+
+
+If you want to remove the remote connection (GitHub/GitLab)
+	git remote remove origin
+If you want to uninstall Git completely (from Ubuntu)
+	sudo apt remove git -y
+or to remove configuration files too:
+	sudo apt purge git -y
+1. If you just want to update the existing remote URL
+	git remote set-url origin https://github.com/anu-cvr/exp7.git
+2. If you want to remove and re-add the remote
+	git remote remove origin
+	git remote add origin https://github.com/anu-cvr/exp7.git
